@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>USB2TUIO</title>
+  <link rel="stylesheet" href="/ui.css">
+  <script defer src="/ui.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>USB2TUIO</h1>
+        <p id="hostname">usb2tuio.local</p>
+      </div>
+      <span class="badge" id="online" data-state="waiting">Подключение…</span>
+    </header>
+    <section class="summary" aria-label="Сведения об устройстве">
+      <div><span class="caption">IP Address</span><strong id="ip">—</strong><small id="interfaces"></small></div>
+      <div><span class="caption">USB-рамка</span><strong id="device">—</strong><small id="deviceDetail"></small></div>
+    </section>
+    <div class="grid">
+      <form class="card" id="settings">
+        <h2>Настройки</h2>
+        <div class="destination">
+          <label>Target host
+            <input id="host" type="text" inputmode="decimal" maxlength="15" placeholder="192.168.1.50" autocomplete="off" spellcheck="false">
+          </label>
+          <label>UDP-порт
+            <input id="port" type="number" min="1" max="65535" step="1" required>
+          </label>
+        </div>
+        <button type="button" class="link-button" id="useIP" disabled>Использовать IP этого компьютера</button>
+        <fieldset>
+          <legend>Протокол</legend>
+          <div class="segmented">
+            <label><input type="radio" name="protocol" value="1.1" checked><span>TUIO 1.1</span></label>
+            <label><input type="radio" name="protocol" value="2.0"><span>TUIO 2.0</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Ориентация</legend>
+          <div class="axes">
+            <label><input id="flipX" type="checkbox"> Flip X</label>
+            <label><input id="flipY" type="checkbox"> Flip Y</label>
+            <label><input id="swapXY" type="checkbox"> Swap X/Y</label>
+          </div>
+        </fieldset>
+        <fieldset id="surface" hidden>
+          <legend>Размер поверхности для TUIO 2.0</legend>
+          <div class="dimensions">
+            <label>Ширина<input id="width" type="number" min="1" max="65535" step="1" required></label>
+            <label>Высота<input id="height" type="number" min="1" max="65535" step="1" required></label>
+          </div>
+        </fieldset>
+        <div class="footer">
+          <button type="submit" class="primary" id="save" disabled>Сохранить</button>
+          <span id="feedback" role="status"></span>
+        </div>
+      </form>
+      <section class="card preview">
+        <div class="preview-head">
+          <h2>Касания</h2>
+          <span class="count" id="count" aria-label="Активные касания">0</span>
+        </div>
+        <div class="surface" id="touchSurface" aria-label="Предпросмотр касаний">
+          <span class="corner top">0, 0</span>
+          <span class="corner bottom">1, 1</span>
+          <div id="points"></div>
+        </div>
+        <p id="output" class="output">—</p>
+        <button type="button" class="secondary" id="test" disabled>Отправить тестовый жест</button>
+        <p id="testFeedback" class="test-feedback" role="status"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

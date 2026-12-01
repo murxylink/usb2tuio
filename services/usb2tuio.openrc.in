@@ -1,0 +1,13 @@
+#!@OPENRC_RUN@
+
+description="USB2TUIO touchscreen bridge"
+command="/usr/local/bin/usb2tuio"
+command_args="--port @PORT@ --config /var/lib/usb2tuio/config.json"
+command_user="usb2tuio:@INPUT_GROUP@"
+supervisor=supervise-daemon
+respawn_delay=2
+umask=077
+
+depend() {
+    use net
+}

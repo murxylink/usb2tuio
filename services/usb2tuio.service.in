@@ -1,0 +1,24 @@
+[Unit]
+Description=USB2TUIO touchscreen bridge
+After=network.target
+
+[Service]
+Type=exec
+ExecStart=/usr/local/bin/usb2tuio --port @PORT@ --config /var/lib/usb2tuio/config.json
+Restart=on-failure
+RestartSec=2
+DynamicUser=yes
+SupplementaryGroups=@INPUT_GROUP@
+StateDirectory=usb2tuio
+StateDirectoryMode=0700
+@BIND_CAPABILITY@
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+
+[Install]
+WantedBy=multi-user.target
